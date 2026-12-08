@@ -36,4 +36,23 @@ public class PokemonController {
         return ResponseEntity.status(HttpStatus.CREATED).body(pokemon);
     }
 
+    @PutMapping("/{name}")
+    public ResponseEntity<Pokemon> updatePokemon(
+            @PathVariable String name,
+            @RequestBody Pokemon pokemon
+    ) {
+        if(pokemonRepository.update(name, pokemon)) {
+            return ResponseEntity.ok(pokemon);      // 200 OK
+        }
+        return ResponseEntity.notFound().build();   // 404 NOT FOUND
+    }
+
+    @DeleteMapping("/{name}")
+    public ResponseEntity<Void> deletePokemon(@PathVariable String name) {
+        if(pokemonRepository.delete(name)) {
+            return ResponseEntity.noContent().build();  // 204 NO CONTENT
+        }
+        return ResponseEntity.notFound().build();       // 404 NOT FOUND
+    }
+
 }
