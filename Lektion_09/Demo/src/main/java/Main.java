@@ -1,6 +1,4 @@
-import demos.ChatDemo;
-import demos.Provider;
-import demos.StreamingDemo;
+import demos.*;
 import dev.langchain4j.model.chat.StreamingChatModel;
 
 import java.util.Scanner;
@@ -19,7 +17,12 @@ public class Main {
                     === Lektion 9 - Demo (leverantör: %s) === 
                     1. ChatModel
                     2. StreamingChatModel
-                    
+                    3. StructuredOutput
+                    4. RAG Demo
+                    --
+                    5. Chatminne
+                    6. AIService
+                    7. Verktyg
                     0. Avsluta
                     """.formatted(provider));
             System.out.print("Demo: ");
@@ -28,7 +31,11 @@ public class Main {
                 switch (input) {
                     case "1" -> new ChatDemo().demo(provider);
                     case "2" -> new StreamingDemo().demo(provider);
-
+                    case "3" -> new StructuredOutputDemo().demo(provider);
+                    case "4" -> new RAGDemo().demo(provider);
+                    case "5" -> new MemoryDemo().demo(provider, scanner);
+                    case "6" -> new AiServiceDemo().demo(provider);
+                    case "7" -> new ToolsDemo().demo(provider);
                     case "0" -> {
                         return;     // Avsluta programmet
                     }
